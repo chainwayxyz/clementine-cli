@@ -185,7 +185,9 @@ pub(crate) fn sign_recovery_tx(
     let mut weight = Weight::from_wu(414);
     let destination_address_script_len = destination_address.script_pubkey().to_bytes().len();
     weight += Weight::from_wu(destination_address_script_len as u64 * 4);
-    let fee = fee_rate.fee_wu(weight).expect("fee is valid");
+    let fee = fee_rate
+        .fee_wu(weight)
+        .ok_or_else(|| eyre::eyre!("Recovery fee overflows at this transaction weight"))?;
     let output_amount: Amount = match deposit_amount.checked_sub(fee) {
         Some(amt) => amt,
         None => return Err(eyre::eyre!("Insufficient funds for fee").into()),
@@ -851,6 +853,23 @@ mod tests {
             err.to_string()
                 .contains("Recovery transaction input witness must have exactly 3 items")
         );
+    }
+
+    #[test]
+    fn sign_recovery_tx_rejects_fee_overflow() {
+        let setup = TestSetup::new();
+        let err = sign_recovery_tx(
+            &setup.recovery_keypair,
+            &setup.citrea_address,
+            &setup.recovery_address,
+            &setup.deposit_outpoint,
+            setup.deposit_amount,
+            &setup.recovery_address,
+            FeeRate::MAX,
+            &setup.config,
+        )
+        .expect_err("overflowing recovery fee");
+        assert!(err.to_string().contains("Recovery fee overflows"));
     }
 
     fn test_fee_rate_correctness_for_address_type(address_type: AddressType, key_offset: u8) {
