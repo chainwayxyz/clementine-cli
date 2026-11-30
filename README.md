@@ -23,7 +23,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 Install Clementine CLI:
 
 ```sh
-cargo install --git https://github.com/chainwayxyz/clementine-cli --tag v0.1.0 --locked --force
+cargo install --git https://github.com/chainwayxyz/clementine-cli --tag v0.1.1 --locked --force
 ```
 
 ### Option B: Download a pre-built binary and verify it
