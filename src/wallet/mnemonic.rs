@@ -23,7 +23,7 @@
 //! - Converts to 32-byte master seeds for key derivation
 //!
 
-use bip39::{Language, Mnemonic};
+use bip39::{Language, Mnemonic, WordCount};
 use bitcoin::address::NetworkValidation;
 use secrecy::ExposeSecret;
 
@@ -38,7 +38,7 @@ use crate::wallet::{AddrDisplay, TaprootAddressWithPrefix};
 use bitcoin::secp256k1::SecretKey;
 use colored::Colorize;
 
-pub const MNEMONIC_WORD_COUNT: usize = 12;
+pub const MNEMONIC_WORD_COUNT: WordCount = WordCount::Words12;
 
 pub(crate) fn generate_mnemonic() -> Result<Mnemonic, BridgeCliError> {
     let mnemonic = Mnemonic::generate_in(Language::English, MNEMONIC_WORD_COUNT).map_err(|e| {
@@ -132,15 +132,12 @@ pub(crate) fn derive_private_key_from_mnemonic(
 
 /// Securely prompt for mnemonic phrase word by word with validation
 pub fn prompt_mnemonic() -> Result<Mnemonic, BridgeCliError> {
+    let expected_word_count = usize::from(MNEMONIC_WORD_COUNT);
     println!("{}", "Secure Mnemonic Input".bold());
-    println!(
-        "Enter your {}-word mnemonic phrase word by word.",
-        MNEMONIC_WORD_COUNT
-    );
+    println!("Enter your {expected_word_count}-word mnemonic phrase word by word.");
     println!("Each word will be validated against the BIP-39 wordlist.");
     println!(
-        "The system will automatically proceed after {} words are entered.",
-        MNEMONIC_WORD_COUNT
+        "The system will automatically proceed after {expected_word_count} words are entered."
     );
     println!();
 
@@ -165,7 +162,7 @@ pub fn prompt_mnemonic() -> Result<Mnemonic, BridgeCliError> {
             println!("Word {} accepted", word_index);
             word_index += 1;
 
-            if words.len() == MNEMONIC_WORD_COUNT {
+            if words.len() == expected_word_count {
                 println!();
                 println!(
                     "You have entered {} words (valid mnemonic length).",
@@ -182,7 +179,7 @@ pub fn prompt_mnemonic() -> Result<Mnemonic, BridgeCliError> {
 
     // Validate final mnemonic length
     let word_count = words.len();
-    if word_count != MNEMONIC_WORD_COUNT {
+    if word_count != expected_word_count {
         return Err(BridgeCliError::InvalidMnemonicLength(word_count));
     }
 

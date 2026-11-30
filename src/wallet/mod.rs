@@ -251,11 +251,10 @@ pub async fn import_wallet_from_file(
 
                 // Basic validation: should have words separated by spaces
                 let word_count = mnemonic_str.split_whitespace().count();
-                if word_count != MNEMONIC_WORD_COUNT {
+                let expected_word_count = usize::from(MNEMONIC_WORD_COUNT);
+                if word_count != expected_word_count {
                     tracing::error!(
-                        "Decrypted mnemonic has invalid word count: expected {}, got {}",
-                        MNEMONIC_WORD_COUNT,
-                        word_count
+                        "Decrypted mnemonic has invalid word count: expected {expected_word_count}, got {word_count}"
                     );
                     return Err(BridgeCliError::MnemonicParseError);
                 }
