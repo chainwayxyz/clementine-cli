@@ -28,7 +28,7 @@ eyre = "0.6.12"
 color-eyre = "0.6.5"
 secp256k1 = { version = "0.31.0", features = ["serde", "rand", "std", "global-context"] }
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "fs", "io-util", "time"] }
-sha2 = "0.10.9"
+sha2 = "0.11.1"
 bitcoincore-rpc = { version = "0.18.0" }
 rand = { version = "0.9.5", features = ["os_rng"] }
 getrandom = "0.4.3"
