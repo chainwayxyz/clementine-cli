@@ -24,7 +24,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install Nix (2.32.1)
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           install_url: https://releases.nixos.org/nix/nix-2.32.1/install
           extra_nix_config: |
@@ -73,7 +73,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install Nix (2.32.1)
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           install_url: https://releases.nixos.org/nix/nix-2.32.1/install
           extra_nix_config: |
@@ -116,7 +116,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install Nix (2.32.1)
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           install_url: https://releases.nixos.org/nix/nix-2.32.1/install
           extra_nix_config: |
